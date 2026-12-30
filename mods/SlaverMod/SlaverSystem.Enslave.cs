@@ -37,7 +37,7 @@ sealed partial class SlaverSystem
         var table = world.Characters;
         if (!table.TryResolveNext(order.Target, out int t) || table.Cold(t) is not { } target || !Enslaveable(target, table.Next[t].Alive))
         {
-            world.Post("Cannot enslave: must be unconscious, chained or caged");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Поработить можно только того, кто без сознания, в кандалах или в клетке." : "Cannot enslave: must be unconscious, chained or caged"));
             return;
         }
 
@@ -46,7 +46,7 @@ sealed partial class SlaverSystem
         if (world.Players.Of(owner.Faction) is not { } clan ||
             SquadManagement.CappedHeads(world, clan) >= SquadManagement.HeadCap(world, clan, population.Bodies.MaxFactionSize))
         {
-            world.Post("Cannot recruit: faction size limit reached.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Вербовка невозможна: достигнут предел численности фракции." : "Cannot recruit: faction size limit reached."));
             return;
         }
         if (_state.Pending.ContainsKey(Lasting(world, order.Target))) return;
@@ -54,13 +54,13 @@ sealed partial class SlaverSystem
         var carried = LockSystem.CarriedShackles(owner);
         if (!worn && carried is not null && Simulation.Items.InventoryCommands.SectionClosedFor(target, carried.EquipmentSection, carried))
         {
-            world.Post("Cannot enslave: replace the carried shackles with a compatible pair");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Замените кандалы на подходящие." : "Cannot enslave: replace the carried shackles with a compatible pair"));
             return;
         }
         var pay = settings.RequireShackles ? FindKit(world, o) : null;
         if (settings.RequireShackles && pay is null)
         {
-            world.Post("Cannot enslave: no shackle kit: buy one from a slave trader");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Нет набора кандалов. Купите его у работорговца." : "Cannot enslave: no shackle kit: buy one from a slave trader"));
             return;
         }
 
@@ -79,7 +79,7 @@ sealed partial class SlaverSystem
             }
             if (added is null)
             {
-                world.Post("Cannot enslave: no space or no compatible shackles");
+                world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Нет места или подходящих кандалов." : "Cannot enslave: no space or no compatible shackles"));
                 return;
             }
         }
@@ -140,7 +140,7 @@ sealed partial class SlaverSystem
         if (!owner.IsNone) Say(world, owner, recaptured ? "RecaptureMaster" : "EnslaveMaster");
         if (c.Medical is not { Incapacitated: true }) Say(world, world.Characters.IdOf(slot), "EnslaveSlave");
 
-        world.Post($"{c.Name} is now a slave of your faction.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{c.Name} теперь в рабстве у вашей фракции." : $"{c.Name} is now a slave of your faction."));
     }
 
     /// <summary>
@@ -153,14 +153,14 @@ sealed partial class SlaverSystem
         if (world.Players.Of(owner) is not { } clan || spawner is null) return false;
         if (SquadManagement.CappedHeads(world, clan) >= SquadManagement.HeadCap(world, clan, population.Bodies.MaxFactionSize))
         {
-            world.Post("Cannot recruit: faction size limit reached.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Вербовка невозможна: достигнут предел численности фракции." : "Cannot recruit: faction size limit reached."));
             return false;
         }
         if (SlaveSquad(world, slot, owner) is not { } squad) return false;
 
         if (!(c.IsImprisoned ? JoinPrisoner(world, slot, c, squad) : spawner.JoinPlayerSquad(world, world.Characters.IdOf(slot), squad.Id)))
         {
-            world.Post($"The game refused to recruit {c.Name}");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Не удалось завербовать персонажа {c.Name}." : $"The game refused to recruit {c.Name}"));
             return false;
         }
 
@@ -225,7 +225,7 @@ sealed partial class SlaverSystem
         if (record is not null && record.Submission >= settings.FreeStayMinSubmission)
         {
             Say(world, world.Characters.IdOf(slot), "FreeSlaveStays");
-            world.Post($"{c.Name} was freed and stays in your faction ({record.Submission:0}).");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{c.Name} на свободе и остаётся в вашей фракции ({record.Submission:0})." : $"{c.Name} was freed and stays in your faction ({record.Submission:0})."));
             return;
         }
 

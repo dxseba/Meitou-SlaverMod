@@ -52,7 +52,7 @@ sealed partial class SlaverSystem
         float chance = MathF.Min((slaves - free) / slaves * settings.RebellionChanceMult, settings.RebellionMaxChance);
         if (Roll() >= chance)
         {
-            world.Post("The slaves are restless, but did not rise up");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Рабы волнуются, но на восстание не решились." : "The slaves are restless, but did not rise up"));
             return;
         }
 
@@ -95,7 +95,7 @@ sealed partial class SlaverSystem
 
         if (rebels.Count == 0)
         {
-            world.Post("The slaves tried to rise up, but none was strong enough.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Рабы попытались восстать, но ни у кого не хватило сил." : "The slaves tried to rise up, but none was strong enough."));
             return;
         }
 
@@ -104,7 +104,7 @@ sealed partial class SlaverSystem
         var squad = NewNpcSquad(world, rebels[0].Slot, faction, FreedTemplate);
         foreach (var (s, c, lasting) in rebels) Rebel(world, s, c, lasting, faction, squad);
 
-        world.Post($"REBELLION! {rebels.Count} slave(s) rose up and joined {population.Relations.Factions[faction].Name}");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"ВОССТАНИЕ! Число восставших рабов: {rebels.Count}. Их новая фракция — {population.Relations.Factions[faction].Name}." : $"REBELLION! {rebels.Count} slave(s) rose up and joined {population.Relations.Factions[faction].Name}"));
     }
 
     float RebelStrength(float submission) =>
@@ -150,7 +150,7 @@ sealed partial class SlaverSystem
             if (Resolve(world, lasting, out int s, out var c) && !c.IsImprisoned && SendToCage(world, s, lasting)) sent++;
         }
 
-        if (sent > 0) world.Post($"{sent} slave(s) go to their cages for the night.");
+        if (sent > 0) world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Рабов отправлено в клетки на ночь: {sent}." : $"{sent} slave(s) go to their cages for the night."));
     }
 
     void LetAllOut(World world)
@@ -162,7 +162,7 @@ sealed partial class SlaverSystem
         }
 
         _state.Caged.Clear();
-        if (let > 0) world.Post($"{let} slave(s) let out of the cages for the day.");
+        if (let > 0) world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Рабов выпущено из клеток на день: {let}." : $"{let} slave(s) let out of the cages for the day."));
     }
 
     bool SendToCage(World world, int slot, ulong lasting)
@@ -175,7 +175,7 @@ sealed partial class SlaverSystem
             .OrderBy(c => System.Numerics.Vector3.DistanceSquared(c.Position, at)).ThenBy(c => c.Id, StringComparer.Ordinal).FirstOrDefault();
         if (cage is null)
         {
-            world.Post($"No free cage of yours near {table.Cold(slot)!.Name}");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Рядом с {table.Cold(slot)!.Name} нет ваших свободных клеток." : $"No free cage of yours near {table.Cold(slot)!.Name}"));
             return false;
         }
 
@@ -219,14 +219,14 @@ sealed partial class SlaverSystem
         {
             target.Medical?.Kill();
             MovementSystem.Stop(table, t);
-            world.Post($"{owner.Name} failed to reprogram {target.Name} and destroyed them ({chance:0}% chance).");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{owner.Name}: перепрограммирование не удалось. Цель уничтожена — {target.Name} (шанс успеха {chance:0}%)." : $"{owner.Name} failed to reprogram {target.Name} and destroyed them ({chance:0}% chance)."));
             return;
         }
 
         if (!spawner.JoinPlayerSquad(world, order.Slave, owner.SquadId)) return;
 
         ChangeRace(target);
-        world.Post($"{target.Name} was reprogrammed and now serves your faction ({chance:0}% chance).");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{target.Name} теперь служит вашей фракции. Перепрограммирование прошло успешно (шанс {chance:0}%)." : $"{target.Name} was reprogrammed and now serves your faction ({chance:0}% chance)."));
     }
 
     static readonly PropertyInfo? AppearanceRace = typeof(Data.Characters.CharacterAppearance).GetProperty("Race");

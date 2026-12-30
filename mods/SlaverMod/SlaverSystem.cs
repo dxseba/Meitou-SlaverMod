@@ -177,7 +177,7 @@ sealed partial class SlaverSystem(SlaverSettings settings, PopulationData popula
         foreach (var lasting in _state.Slaves.Keys)
         {
             if (!Resolve(world, lasting, out int slot, out var c) || !PlayerSlave(c) || c.Medical is { Dead: true }) continue;
-            if (Disarm(world, slot, c)) world.Post($"{c.Name} is a slave and cannot use weapons.");
+            if (Disarm(world, slot, c)) world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{c.Name} в рабстве и не может пользоваться оружием." : $"{c.Name} is a slave and cannot use weapons."));
         }
     }
 

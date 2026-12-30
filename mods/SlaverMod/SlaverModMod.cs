@@ -13,6 +13,7 @@ public sealed class SlaverModMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         var settings = new SlaverSettings();
         context.AddSettings(settings);
         SlaverSystem.Network(context);

@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Slave caravan! Fresh stock, chained and ready!"
+msgstr "Рабский караван! Свежий запас, прикованный и готовый!"
+
+msgid "Slavers here! Come see the merchandise!"
+msgstr "Рабы здесь! Приходите посмотреть товары!"
+
+msgid "Slaves for sale, and we're buying too!"
+msgstr "Рабы на продажу, и мы тоже покупаем!"
+
+msgid "Trade offer changed. Please select again."
+msgstr "Торговое предложение изменилось. Пожалуйста, выберите еще раз."
+
+msgid "Show your faction's managed characters."
+msgstr "Покажите управляемых персонажей вашей фракции."
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "The mod is active: menu rows, submission, escapes and protection."
+msgstr "Мод активен: строки меню, представление, побеги и защита."
+
+msgid "Squad name"
+msgstr "Название отряда"
+
+msgid "Squad new slaves are put in (made when missing)."
+msgstr "Отряд новых рабов вводится (создается при пропаже)."
+
+msgid "Give shackles"
+msgstr "Отдай кандалы"
+
+msgid "The enslaver is handed a pair of locked shackles to put on when it carries none."
+msgstr "Поработителю вручают пару запертых оков, чтобы надеть их, когда они не несут их."
+
+msgid "Shackles: no running"
+msgstr "Шелушки: не бегать"
+
+msgid "Your shackled slaves can only walk."
+msgstr "Ваши рабы могут только ходить."
+
+msgid "Ban weapons"
+msgstr "Запретить оружие"
+
+msgid "Slaves drop any equipped weapon."
+msgstr "Рабы сбрасывают любое снаряженное оружие."
+
+msgid "Shackle item"
+msgstr "Щелкунчик"
+
+msgid "Restraint put on new slaves (item string id)."
+msgstr "Сдержанность ставят на новых рабов (пункт строка id)."
+
+msgid "Alternative restraint"
+msgstr "Альтернативная сдержанность"
+
+msgid "Alternative for purchases or captures when the usual restraint slot is unavailable. Leave blank to disable."
+msgstr "Альтернатива для покупок или захватов, когда обычный удерживающий слот недоступен. Оставьте пустой, чтобы отключить."
+
+msgid "Animals can be slaves"
+msgstr "Животные могут быть рабами"
+
+msgid "Allow stealing slaves"
+msgstr "Разрешить воровать рабов"
+
+msgid "Enslave other factions' slaves (runaways and free people always)."
+msgstr "Порабощайте рабов других фракций (беглецов и свободных людей всегда)."
+
+msgid "Starting submission"
+msgstr "Начало подачи"
+
+msgid "Prisoner bonus"
+msgstr "Бонус заключенного"
+
+msgid "Extra starting submission for someone caged or chained."
+msgstr "Дополнительная отправка для кого-то в клетке или прикованной цепью."
+
+msgid "Daily gain (watched)"
+msgstr "Ежедневный прирост (наблюдается)"
+
+msgid "Gain cap"
+msgstr "Предел прироста"
+
+msgid "Time alone never takes submission above this."
+msgstr "Время само по себе никогда не берет подчинение выше этого."
+
+msgid "Supervision range"
+msgstr "Диапазон наблюдения"
+
+msgid "Daily loss (unwatched)"
+msgstr "Ежедневные потери (неконтролируемые)"
+
+msgid "Cage daily gain"
+msgstr "Ежедневный прирост клеток"
+
+msgid "Cage submission cap"
+msgstr "Предел покорности в клетке"
+
+msgid "Freed stay at"
+msgstr "Свободное пребывание в"
+
+msgid "Freed slaves with this submission or more stay in your faction."
+msgstr "Освобожденные рабы с этим подчинением или более остаются в вашей фракции."
+
+msgid "Escapes"
+msgstr "Побеги"
+
+msgid "Escape below"
+msgstr "Побег внизу"
+
+msgid "Daily escape chance"
+msgstr "Ежедневный шанс убежать"
+
+msgid "Escape x when watched"
+msgstr "Бегство х когда смотреть"
+
+msgid "Escape x when shackled"
+msgstr "Побег x когда скован"
+
+msgid "Escape faction"
+msgstr "Фракция побега"
+
+msgid "Where a runaway of unknown origin goes (faction string id)."
+msgstr "Куда уходит беглец неизвестного происхождения (faction string id)."
+
+msgid "Strength to break shackles"
+msgstr "Сила, чтобы сломать кандалы"
+
+msgid "Lockpicking to slip shackles"
+msgstr "Пытаясь ускользнуть от оков"
+
+msgid "Escape recapture penalty"
+msgstr "Штраф за побег из тюрьмы"
+
+msgid "Punish"
+msgstr "наказывать"
+
+msgid "Punish submission"
+msgstr "Наказание за подчинение"
+
+msgid "Punish cooldown (days)"
+msgstr "Наказать за охлаждение (дни)"
+
+msgid "Reward"
+msgstr "Награда"
+
+msgid "Reward submission"
+msgstr "Представление вознаграждения"
+
+msgid "Reward cost"
+msgstr "Вознаграждение"
+
+msgid "Reward cooldown (days)"
+msgstr "Reward cooldown (Дни)"
+
+msgid "Spared by neutrals"
+msgstr "Разорвано нейтральными"
+
+msgid "Factions not at war with you never fight your slaves."
+msgstr "Фракции, не воюющие с вами, никогда не сражаются с вашими рабами."
+
+msgid "Speech"
+msgstr "речь"
+
+msgid "Slavers and slaves say a line (SlaverMod_lines.ini)."
+msgstr "Рабы и рабы говорят:SlaverMod_lines.ini)."
+
+msgid "Punish damage"
+msgstr "Урон при наказании"
+
+msgid "Blunt damage on a random limb; each punishment within the cooldown hurts more."
+msgstr "Грубое повреждение на случайной конечности; каждое наказание в охлаждении ранит больше."
+
+msgid "Protect slaves"
+msgstr "Защищать рабов"
+
+msgid "Slavers of other factions leave your slaves alone (no processing)."
+msgstr "Рабы других фракций оставляют своих рабов в покое (без обработки)."
+
+msgid "No fixed sale of carried people"
+msgstr "Нет фиксированной продажи перевозимых людей"
+
+msgid "Traders no longer pay a fixed 400 for someone you carry."
+msgstr "Трейдеры больше не платят фиксированные 400 за того, кого вы носите с собой."
+
+msgid "Slave trade"
+msgstr "Торговля рабами"
+
+msgid "Trade window"
+msgstr "Торговое окно"
+
+msgid "Slave traders open SlaverMod's trade window instead of the game's."
+msgstr "Работорговцы открывают торговое окно SlaverMod вместо игрового."
+
+msgid "Base value"
+msgstr "Базовая стоимость"
+
+msgid "Value per stat point"
+msgstr "Значение на единицу статистики"
+
+msgid "Buy price x"
+msgstr "Купить Цена x"
+
+msgid "Sell price x"
+msgstr "Продажа цен x"
+
+msgid "Missing limb penalty"
+msgstr "Штраф за пропущенную конечность"
+
+msgid "Bought slaves' bonus"
+msgstr "Купить бонус рабов"
+
+msgid "Trade radius"
+msgstr "Торговый радиус"
+
+msgid "Enslaving needs a shackle kit"
+msgstr "Энславингу нужен набор для кандалов"
+
+msgid "Shackle kit price"
+msgstr "Цена комплекта Шекл"
+
+msgid "Shackle kit item"
+msgstr "Вещь для шпаклевки"
+
+msgid "Rebellions"
+msgstr "Восстания"
+
+msgid "Rebellion"
+msgstr "Восстание"
+
+msgid "Days between checks"
+msgstr "Дни между проверками"
+
+msgid "Chance x"
+msgstr "Шанс x"
+
+msgid "Maximum chance"
+msgstr "Максимальный шанс"
+
+msgid "Rebel strength"
+msgstr "Повстанческая сила"
+
+msgid "Rebel strength (defiant)"
+msgstr "Повстанческая сила (defiant)"
+
+msgid "Never rebel from"
+msgstr "Никогда не бунтовать"
+
+msgid "Rebel faction"
+msgstr "Фракция повстанцев"
+
+msgid "Rebel weapon"
+msgstr "Оружие повстанцев"
+
+msgid "Rebellion means war"
+msgstr "Восстание означает войну."
+
+msgid "Rebels never rejoin"
+msgstr "Повстанцы никогда не возвращаются"
+
+msgid "Slave caravan"
+msgstr "Рабский караван"
+
+msgid "Days between visits"
+msgstr "Дни между посещениями"
+
+msgid "Hours it stays"
+msgstr "Часы остаются"
+
+msgid "Spawn distance"
+msgstr "Расстояние между шпангоутами"
+
+msgid "Arrive distance"
+msgstr "Расстояние прибытия"
+
+msgid "Leash"
+msgstr "Листье"
+
+msgid "Reprogram skeletons"
+msgstr "Перепрограммировать скелеты"
+
+msgid "Skeletons"
+msgstr "скелеты"
+
+msgid "Base chance (%)"
+msgstr "Базовый шанс (%)"
+
+msgid "% per robotics level"
+msgstr "% на уровень робототехники"
+
+msgid "Maximum chance (%)"
+msgstr "Максимальная вероятность (%)"
+
+msgid "Race after reprogramming"
+msgstr "Раса после перепрограммирования"
+
+msgid "Race string id; empty keeps the race (95870-Newwworld.mod: headless)."
+msgstr "Race string id: Пустота поддерживает гонку95870-Newwworld.modБезголовый."
+
+msgid "Slaves sleep in cages"
+msgstr "Рабы спят в клетках"
+
+msgid "Cages"
+msgstr "клетки"
+
+msgid "Into the cages at (hour)"
+msgstr "В клетку (в час)"
+
+msgid "Out of the cages at (hour)"
+msgstr "Выйти из клетки (час)"
+
+msgid "Cage search range"
+msgstr "Диапазон поиска клетки"
+
+msgid "the slave caravan could not be placed (is SlaverMod.mod enabled?)"
+msgstr "Невольничий караван не мог быть размещен (...) SlaverMod.mod Включено?"
+
+msgid "The slave caravan is packing up and leaving."
+msgstr "Рабский караван собирает вещи и уходит."
+
+msgid "Too far away."
+msgstr "Слишком далеко."
+
+msgid "Not enough cats."
+msgstr "Недостаточно катов."
+
+msgid "Cannot enslave: must be unconscious, chained or caged"
+msgstr "Не может порабощать: должен быть без сознания, прикован или заключен в клетку"
+
+msgid "Cannot recruit: faction size limit reached."
+msgstr "Не может набирать: предел фракции достигнут."
+
+msgid "Cannot enslave: replace the carried shackles with a compatible pair"
+msgstr "Не может порабощать: заменить перевозимые кандалы совместимой парой"
+
+msgid "Cannot enslave: no shackle kit: buy one from a slave trader"
+msgstr "Не может порабощать: нет набора для оков: купите его у работорговца"
+
+msgid "Cannot enslave: no space or no compatible shackles"
+msgstr "Не может порабощать: нет места или совместимых оков"
+
+msgid "The slaves thought about rising up, but they are too submissive."
+msgstr "Рабы думали о том, чтобы подняться, но они слишком покорны."
+
+msgid "The slaves are under control"
+msgstr "Рабы находятся под контролем"
+
+msgid "The slaves are restless, but did not rise up"
+msgstr "Рабы беспокойны, но не поднялись."
+
+msgid "The slaves tried to rise up, but none was strong enough."
+msgstr "Рабы пытались подняться, но ни один из них не был достаточно силен."
+
+msgid "You have no slaves near the trader to sell."
+msgstr "У вас нет рабов рядом с торговцем, чтобы продать."
+
+msgid "The trader has no slaves for sale here."
+msgstr "У торговца нет рабов для продажи здесь."
+
+msgid "The trader is no longer available."
+msgstr "Трейдер больше не доступен."
+
+msgid "Click the slaves you want first."
+msgstr "Сначала нажмите на рабов, которых вы хотите."
+
+msgid "Not enough money for a shackle kit."
+msgstr "Не хватает денег на комплект для кандалов."
+
+msgid "The shackle kit item is missing from the game data."
+msgstr "Элемент комплекта кандалов отсутствует в данных игры."
+
+msgid "No room for a shackle kit."
+msgstr "Нет места для набора для кандалов."
+
+msgid "Let out of the cage"
+msgstr "Выпустить из клетки"
+
+msgid "Lock in a cage"
+msgstr "Замок в клетке"
+
+msgid "I'm looking to buy slaves"
+msgstr "Я ищу, чтобы купить рабов"
+
+msgid "I want to sell some slaves"
+msgstr "Я хочу продать рабов."
+
+msgid "Submission"
+msgstr "Представление"
+
+msgid "SELLING SLAVES - "
+msgstr "Продажа рабов - "
+
+msgid "BUYING SLAVES - "
+msgstr "Покупка рабов - "
+
+msgid "Click the slaves to select them."
+msgstr "Нажмите на рабов, чтобы выбрать их."
+
+msgid " (woman)"
+msgstr " (женщина)"
+
+msgid " (man)"
+msgstr " (мужчина)"
+
+msgid "you get: "
+msgstr "Ты получаешь: "
+
+msgid "price: "
+msgstr "цена: "
+
+msgid "SELECT ALL"
+msgstr "ВСЕХ УСЛУГ"
+
+msgid "They will never trust you again."
+msgstr "Они больше никогда не будут доверять вам."
+
+msgid " selected, "
+msgstr " выбрано, "
+
+msgid "Your money: "
+msgstr "Ваши деньги: "

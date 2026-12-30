@@ -55,7 +55,7 @@ sealed partial class SlaverSystem
         if (!c.Warned && now >= c.NextAt - 24)
         {
             c.Warned = true;
-            world.Post($"A slave caravan of the Slave Traders will visit {town.Name} in about a day.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Примерно через сутки караван работорговцев посетит {town.Name}." : $"A slave caravan of the Slave Traders will visit {town.Name} in about a day."));
         }
 
         if (now < c.NextAt) return;
@@ -76,7 +76,7 @@ sealed partial class SlaverSystem
         platoon.ModTags[modId] = tag;
         PopulationSystem.HoldPlatoon(world, id, modId, true);
         (c.Tag, c.Phase) = (tag, CaravanPhase.Coming);
-        world.Post($"A slave caravan of the Slave Traders is coming to {town.Name}.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Караван работорговцев направляется в {town.Name}." : $"A slave caravan of the Slave Traders is coming to {town.Name}."));
     }
 
     int NearestSite(Vector2 at)
@@ -116,7 +116,7 @@ sealed partial class SlaverSystem
 
         (c.Phase, c.NextAt) = (CaravanPhase.Staying, now + settings.SlaveCaravanStayHours);
         var leader = world.Characters.Cold(members[0])!;
-        world.Post($"The slave caravan arrived. Talk to {leader.Name} at {town.Name} to buy or sell slaves.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Караван прибыл. Для торговли рабами поговорите с {leader.Name} в поселении {town.Name}." : $"The slave caravan arrived. Talk to {leader.Name} at {town.Name} to buy or sell slaves."));
         Say(world, world.Characters.IdOf(members[0]), "CaravanArrive");
     }
 
@@ -138,7 +138,7 @@ sealed partial class SlaverSystem
         if (members.Count > 0) MoveAll(world, members, away);
         PopulationSystem.HoldPlatoon(world, platoon.Id, modId, false);
         (c.Phase, c.NextAt) = (CaravanPhase.Leaving, now + 2);
-        world.Post("The slave caravan is packing up and leaving.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Караван работорговцев собирается в путь." : "The slave caravan is packing up and leaving."));
     }
 
     /// <summary>The visit is over: the caravan is taken out of the world and the next one is counted from now.</summary>

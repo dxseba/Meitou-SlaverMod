@@ -58,7 +58,7 @@ sealed partial class SlaverSystem : ISnapshotSource
                 if (Trade is { } current && confirm.Characters.All(id =>
                     view.Rows.Any(old => old.Character == id && current.Rows.Any(row => row.Character == id && row.Price == old.Price))))
                     Confirm(world, confirm);
-                else world.Post("Trade offer changed. Please select again.");
+                else world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Условия сделки изменились. Сделайте выбор заново." : "Trade offer changed. Please select again."));
             }
             else if (command is BuyKitOrder kit) BuyKit(world, kit);
             if (Trade != null) _windows[seat] = Trade;

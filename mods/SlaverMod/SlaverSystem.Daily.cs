@@ -34,7 +34,7 @@ sealed partial class SlaverSystem
 
         if (Distance(world, o, s) > ActReach)
         {
-            world.Post("Too far away.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Слишком далеко." : "Too far away."));
             return;
         }
 
@@ -65,13 +65,13 @@ sealed partial class SlaverSystem
     {
         if ((world.GameHours - record.RewardedAt) / 24 < settings.RewardCooldownDays)
         {
-            world.Post($"{c.Name} was rewarded recently.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{c.Name} уже недавно получил награду." : $"{c.Name} was rewarded recently."));
             return;
         }
 
         if (world.Players.Of(c.Faction) is not { } clan || clan.Money < (long)settings.RewardCost)
         {
-            world.Post("Not enough cats.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Недостаточно катов." : "Not enough cats."));
             return;
         }
 
@@ -166,6 +166,6 @@ sealed partial class SlaverSystem
         var me = world.Characters.IdOf(s);
         Say(world, me, "EscapeSlave");
         if (!nativeEscape) FixtureRegistry.TagEscaped(world, c);
-        world.Post($"{c.Name} has escaped!");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Побег! {c.Name} на свободе!" : $"{c.Name} has escaped!"));
     }
 }

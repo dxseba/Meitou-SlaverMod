@@ -42,7 +42,7 @@ sealed partial class SlaverSystem
         if (!table.TryResolveNext(order.Player, out int p) || !table.TryResolveNext(order.Slaver, out int s) || table.Cold(s) is not { } slaver
             || Distance(world, p, s) > settings.TradeRadius)
         {
-            world.Post("Too far away.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Слишком далеко." : "Too far away."));
             return;
         }
 
@@ -114,7 +114,7 @@ sealed partial class SlaverSystem
             && table.Cold(trader) is { IsPlayer: false, Medical.Incapacitated: false, IsImprisoned: false }
             && Distance(world, buyer, trader) <= settings.TradeRadius) return true;
         Trade = null;
-        world.Post("The trader is no longer available.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Торговец больше недоступен." : "The trader is no longer available."));
         return false;
     }
 
@@ -125,7 +125,7 @@ sealed partial class SlaverSystem
         var rows = view.Rows.Where(r => confirm.Characters.Contains(r.Character)).ToList();
         if (rows.Count == 0)
         {
-            world.Post("Click the slaves you want first.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Сначала выберите нужных рабов." : "Click the slaves you want first."));
             return;
         }
 
@@ -147,7 +147,7 @@ sealed partial class SlaverSystem
             || world.Characters.Cold(buyer) is not { IsPlayer: true } actor || world.Players.Of(actor.Faction) is not { } clan) return false;
         if (clan.Money < row.Price)
         {
-            world.Post($"Not enough money to buy {row.Name}");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Не хватает денег на покупку: {row.Name}" : $"Not enough money to buy {row.Name}"));
             return false;
         }
 
@@ -158,7 +158,7 @@ sealed partial class SlaverSystem
         float start = (Race(c).Start ?? settings.SubmissionStart) + settings.TradeBoughtBonus;
         if (!MakeSlave(world, s, c, lasting, Math.Clamp(start, 0, 100), FactionId(c.Faction), clan.Index))
         {
-            world.Post($"The game refused the purchase of {row.Name}");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Не удалось купить: {row.Name}" : $"The game refused the purchase of {row.Name}"));
             return true;
         }
 
@@ -176,7 +176,7 @@ sealed partial class SlaverSystem
         }
 
         Say(world, row.Character, "BoughtSlave");
-        world.Post($"bought {row.Name} for {row.Price}");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Куплено: {row.Name} за {row.Price}" : $"bought {row.Name} for {row.Price}"));
         return true;
     }
 
@@ -197,7 +197,7 @@ sealed partial class SlaverSystem
         c.Role = (int)SquadRole.Slave;
         FixtureRegistry.Enslave(world, c, slaver.Faction, squad.Id);
         payee.Money += row.Price;
-        world.Post($"sold {row.Name} for {row.Price}");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Продано: {row.Name} за {row.Price}" : $"sold {row.Name} for {row.Price}"));
     }
 
     void BuyKit(World world, BuyKitOrder _)
@@ -209,24 +209,24 @@ sealed partial class SlaverSystem
         long price = (long)settings.ShackleKitPrice;
         if (clan.Money < price)
         {
-            world.Post("Not enough money for a shackle kit.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Не хватает денег на набор кандалов." : "Not enough money for a shackle kit."));
             return;
         }
 
         if (!world.Characters.TryResolveNext(view.Player, out int p) || world.Characters.Cold(p)?.Inventory is not { } inv) return;
         if (population.Items.Create(settings.ShackleKitItem) is not { } kit)
         {
-            world.Post("The shackle kit item is missing from the game data.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "В данных игры отсутствует набор кандалов." : "The shackle kit item is missing from the game data."));
             return;
         }
 
         if (!inv.Add(kit))
         {
-            world.Post("No room for a shackle kit.");
+            world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? "Нет места для набора кандалов." : "No room for a shackle kit."));
             return;
         }
         clan.Money -= price;
-        world.Post($"{world.Characters.Cold(p)!.Name} bought a shackle kit.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{world.Characters.Cold(p)!.Name}: куплен набор кандалов." : $"{world.Characters.Cold(p)!.Name} bought a shackle kit."));
         Trade = view with { Money = clan.Money };
     }
 }

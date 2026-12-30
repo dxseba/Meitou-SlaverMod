@@ -30,7 +30,7 @@ sealed class SlaverUi(ModContext context, SlaverSettings settings) : IUiExtensio
             yield return Row(menu, "Free", t => new SlaveOrder(owner, target.Id, SlaveAct.Free) { Tick = t });
             if (settings.PunishEnabled) yield return Row(menu, "Punish", t => new SlaveOrder(owner, target.Id, SlaveAct.Punish) { Tick = t });
             if (settings.RewardEnabled)
-                yield return Row(menu, $"Reward ({settings.RewardCost:0} cats)", t => new SlaveOrder(owner, target.Id, SlaveAct.Reward) { Tick = t });
+                yield return Row(menu, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Награда ({settings.RewardCost:0} катов)" : $"Reward ({settings.RewardCost:0} cats)"), t => new SlaveOrder(owner, target.Id, SlaveAct.Reward) { Tick = t });
 
             var act = target.Imprisoned ? SlaveAct.LetOut : SlaveAct.Cage;
             string cage = target.Imprisoned ? "Let out of the cage" : "Lock in a cage";
